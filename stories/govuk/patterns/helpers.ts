@@ -71,32 +71,6 @@ export function renderBaseServiceNavigation(options: {
   return html;
 }
 
-export function injectServiceNavigationSlot(
-  serviceNavigationHtml: string,
-  options: {
-    navigationSlotHtml?: string;
-    endSlotHtml?: string;
-  },
-): string {
-  let html = serviceNavigationHtml;
-
-  if (options.navigationSlotHtml) {
-    html = html.replace(
-      "\n            </ul>\n        </nav>",
-      `\n${options.navigationSlotHtml}\n            </ul>\n        </nav>`,
-    );
-  }
-
-  if (options.endSlotHtml) {
-    html = html.replace(
-      "\n    </div>\n\n    </div>\n\n  </section>",
-      `\n    </div>\n\n    ${options.endSlotHtml}\n    </div>\n\n  </section>`,
-    );
-  }
-
-  return html;
-}
-
 export function renderPageShell(headerContent: string): string {
   return `${renderSkipLink()}
 <header class="govuk-template__header">
