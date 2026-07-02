@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/html";
 import { initAll } from "govuk-frontend/govuk-frontend.min.js";
 import "govuk-frontend/govuk-frontend.min.css";
+import { initHeaderSearchPatterns } from "./patterns/header-search.js";
 
 document.documentElement.classList.add("govuk-template");
 document.body.classList.add(
@@ -16,7 +17,10 @@ const preview: Preview = {
     a11y: { test: "todo" },
     options: {
       storySort: {
-        order: ["GOV.UK Design System", ["Overview", "Main Navigation", "*"]],
+        order: [
+          "GOV.UK Design System",
+          ["Overview", "Main Navigation", "Header Search", "*"],
+        ],
       },
     },
   },
@@ -34,6 +38,7 @@ const preview: Preview = {
 
       queueMicrotask(() => {
         initAll({ scope: frame });
+        initHeaderSearchPatterns(frame);
       });
 
       return frame;

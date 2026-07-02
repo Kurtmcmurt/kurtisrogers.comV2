@@ -22,6 +22,7 @@ export const ComponentIndex: Story = {
     <p class="govuk-body-l">37 components from <code>govuk-frontend</code>, each with official fixture variants.</p>
     <ul class="govuk-list govuk-list--bullet">
         <li><span class="govuk-body">Main Navigation</span> <span class="govuk-body-s">(pattern)</span></li>
+        <li><span class="govuk-body">Header Search</span> <span class="govuk-body-s">(pattern)</span></li>
         <li><span class="govuk-body">Accordion</span></li>
         <li><span class="govuk-body">Back Link</span></li>
         <li><span class="govuk-body">Breadcrumbs</span></li>
