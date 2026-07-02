@@ -126,6 +126,10 @@ export function headerSearchPatternStyles(): string {
 
     .app-header-search__form {
       margin: 0;
+      width: 100%;
+    }
+
+    .app-header-search__search-form--desktop .app-header-search__form {
       min-width: 14rem;
     }
 
@@ -135,17 +139,70 @@ export function headerSearchPatternStyles(): string {
       width: 100%;
     }
 
-    .app-header-search__input {
+    .app-header-search__search-form--desktop .app-header-search__controls {
+      flex-direction: row;
+      align-items: stretch;
+    }
+
+    .app-header-search__search-form--desktop .app-header-search__input {
       margin-bottom: 0;
       border-right: 0;
       flex: 1 1 auto;
-      min-width: 0;
+      min-width: 8rem;
+      width: auto;
     }
 
-    .app-header-search__button {
+    .app-header-search__search-form--desktop .app-header-search__button {
       margin-bottom: 0;
       flex: 0 0 auto;
+      width: auto;
       white-space: nowrap;
+    }
+
+    .app-header-search__panel .app-header-search__controls {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.625rem;
+      max-width: 38rem;
+    }
+
+    @media (min-width: 40.0625em) {
+      .app-header-search__panel .app-header-search__controls {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 0;
+      }
+    }
+
+    .app-header-search__panel .app-header-search__input {
+      margin-bottom: 0;
+      width: 100%;
+      flex: none;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 40.0625em) {
+      .app-header-search__panel .app-header-search__input {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 12rem;
+        border-right: 0;
+      }
+    }
+
+    .app-header-search__panel .app-header-search__button {
+      margin-bottom: 0;
+      width: 100%;
+      flex: none;
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 40.0625em) {
+      .app-header-search__panel .app-header-search__button {
+        width: auto;
+        flex: 0 0 auto;
+        white-space: nowrap;
+      }
     }
 
     .app-header-search__menu-panel,
@@ -203,10 +260,6 @@ export function headerSearchPatternStyles(): string {
 
     .app-header-search__panel .govuk-label {
       margin-bottom: 0.5rem;
-    }
-
-    .app-header-search__panel .app-header-search__controls {
-      max-width: 38rem;
     }
 
     .app-header-search__service-name {

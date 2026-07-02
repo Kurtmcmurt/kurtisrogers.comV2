@@ -1,3 +1,31 @@
+const HEADER_TOGGLE_SELECTOR =
+  ".app-header-search__menu-toggle, .app-header-search__search-toggle";
+
+function closeHeaderPanels(
+  root: ParentNode,
+  except?: HTMLButtonElement,
+): void {
+  const toggles = root.querySelectorAll<HTMLButtonElement>(HEADER_TOGGLE_SELECTOR);
+
+  for (const toggle of toggles) {
+    if (toggle === except) {
+      continue;
+    }
+
+    const panelId = toggle.getAttribute("aria-controls");
+    const panel = panelId
+      ? root.querySelector<HTMLElement>(`#${panelId}`)
+      : null;
+
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", toggle.dataset.textForShow ?? "Show");
+
+    if (panel) {
+      panel.hidden = true;
+    }
+  }
+}
+
 function initHeaderPanelToggle(
   root: ParentNode,
   selector: string,
@@ -34,23 +62,7 @@ function initHeaderPanelToggle(
       const willExpand = toggle.getAttribute("aria-expanded") !== "true";
 
       if (willExpand) {
-        const otherToggles = root.querySelectorAll<HTMLButtonElement>(
-          `${selector}[aria-expanded="true"]`,
-        );
-        for (const otherToggle of otherToggles) {
-          if (otherToggle === toggle) {
-            continue;
-          }
-          const otherPanelId = otherToggle.getAttribute("aria-controls");
-          const otherPanel = otherPanelId
-            ? root.querySelector<HTMLElement>(`#${otherPanelId}`)
-            : null;
-          otherToggle.setAttribute("aria-expanded", "false");
-          otherToggle.setAttribute("aria-label", otherToggle.dataset.textForShow ?? "Show");
-          if (otherPanel) {
-            otherPanel.hidden = true;
-          }
-        }
+        closeHeaderPanels(root, toggle);
       }
 
       setExpanded(willExpand);
