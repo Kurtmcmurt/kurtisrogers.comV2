@@ -1,89 +1,28 @@
 import type { Meta, StoryObj } from "@storybook/html";
-import headerFixtures from "govuk-frontend/components/header/fixtures.json";
-import phaseBannerFixtures from "govuk-frontend/components/phase-banner/fixtures.json";
-import serviceNavigationFixtures from "govuk-frontend/components/service-navigation/fixtures.json";
-import skipLinkFixtures from "govuk-frontend/components/skip-link/fixtures.json";
-
-interface GovukFixtureFile {
-  fixtures: { name: string; html?: string }[];
-}
-
-function fixtureHtml(file: GovukFixtureFile, name: string): string {
-  const fixture = file.fixtures.find((item) => item.name === name);
-  if (!fixture?.html) {
-    throw new Error(`Fixture not found: ${name}`);
-  }
-  return fixture.html;
-}
-
-function renderServiceNavigation(options: {
-  activeItem?: number;
-  inverse?: boolean;
-  navigationLabel?: string;
-}): string {
-  let html = fixtureHtml(
-    serviceNavigationFixtures,
-    options.inverse ? "inverse" : "with service name and navigation",
-  );
-
-  if (options.navigationLabel) {
-    html = html.replace('aria-label="Menu"', `aria-label="${options.navigationLabel}"`);
-  }
-
-  if (options.activeItem !== undefined) {
-    const itemNumber = options.activeItem;
-    html = html.replace(
-      `href="#/${itemNumber}" aria-current="true"`,
-      `href="#/${itemNumber}"`,
-    );
-    html = html.replace(
-      `href="#/${itemNumber}"`,
-      `href="#/${itemNumber}" aria-current="true"`,
-    );
-
-    for (let index = 1; index <= 4; index += 1) {
-      const activeClass =
-        'class="govuk-service-navigation__item govuk-service-navigation__item--active"';
-      const defaultClass = 'class="govuk-service-navigation__item"';
-
-      if (index === itemNumber) {
-        html = html.replace(defaultClass, activeClass);
-      } else {
-        html = html.replace(activeClass, defaultClass);
-      }
-    }
-  }
-
-  return html;
-}
+import {
+  renderBaseServiceNavigation,
+  renderHeader,
+  renderPageShell,
+  renderPhaseBanner,
+  renderSkipLink,
+} from "./helpers.js";
 
 function renderMainNavigation(options: {
   activeItem?: number;
   showPhaseBanner?: boolean;
   inverse?: boolean;
 }): string {
-  const skipLink = fixtureHtml(skipLinkFixtures, "default").replace(
-    "#test-target-element",
-    "#main-content",
-  );
-  const header = fixtureHtml(headerFixtures, "default").replace(
-    'href="//gov.uk"',
-    'href="#"',
-  );
-  const phaseBanner = options.showPhaseBanner
-    ? fixtureHtml(phaseBannerFixtures, "default")
-    : "";
-  const serviceNavigation = renderServiceNavigation({
-    activeItem: options.activeItem,
-    inverse: options.inverse,
-    navigationLabel: "Main navigation",
-  });
+  const headerContent = `${renderHeader()}
+${options.showPhaseBanner ? renderPhaseBanner() : ""}
+${renderBaseServiceNavigation({
+  activeItem: options.activeItem,
+  inverse: options.inverse,
+  navigationLabel: "Main navigation",
+})}`;
 
-  return `${skipLink}
+  return `${renderSkipLink()}
 <header class="govuk-template__header">
-${header}
-${phaseBanner}
-${serviceNavigation}
+${headerContent}
 </header>
 <div class="govuk-width-container">
   <main class="govuk-main-wrapper govuk-!-padding-top-6 govuk-!-padding-bottom-6" id="main-content" role="main">
