@@ -20,88 +20,113 @@ function renderHeaderLogo(): string {
   return match[0];
 }
 
-function renderNavigationMenu(activeItem?: string): string {
-  const items = NAV_ITEMS.map((item) => {
+function renderNavigationLinks(activeItem?: string): string {
+  return NAV_ITEMS.map((item) => {
     const isActive = item.key === activeItem;
-    const activeClass = isActive ? " app-header-search__menu-item--active" : "";
+    const activeClass = isActive ? " app-header-search__menu-link--active" : "";
     const current = isActive ? ' aria-current="page"' : "";
 
-    return `<li class="app-header-search__menu-item${activeClass}">
-      <a class="app-header-search__menu-link" href="${item.href}"${current}>${item.text}</a>
+    return `<li class="app-header-search__menu-item">
+      <a class="app-header-search__menu-link${activeClass}" href="${item.href}"${current}>${item.text}</a>
     </li>`;
   }).join("\n");
-
-  return `<nav class="app-header-search__menu" aria-label="Main navigation">
-    <ul class="app-header-search__menu-list">
-      ${items}
-    </ul>
-  </nav>`;
 }
 
 export function headerSearchPatternStyles(): string {
   return `<style>
     .app-header-search__masthead {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
       justify-content: space-between;
-      gap: 1rem;
     }
 
-    .app-header-search__toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.5rem;
+    .app-header-search .govuk-header__logo {
+      flex: 0 1 auto;
+      min-width: 0;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+
+    .app-header-search__nav {
+      flex: 0 0 auto;
       margin-left: auto;
     }
 
-    .app-header-search__menu-list {
+    .app-header-search__nav-list {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
       margin: 0;
       padding: 0;
       list-style: none;
+      height: 100%;
     }
 
-    .app-header-search__menu-item {
-      margin: 0;
+    .app-header-search__nav-item {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .app-header-search__nav-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 3.5rem;
+      padding: 0.75rem 1.25rem;
+      border: 0;
+      border-left: 1px solid rgba(255, 255, 255, 0.4);
+      background: transparent;
+      color: #ffffff;
+      font: inherit;
+      font-size: 1.1875rem;
+      font-weight: 700;
+      line-height: 1.25;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .app-header-search__nav-button:hover {
+      text-decoration: underline;
+    }
+
+    .app-header-search__search-label {
+      display: none;
     }
 
     @media (min-width: 40.0625em) {
-      .app-header-search__menu-item:not(:last-child) {
-        margin-right: 1.5rem;
+      .app-header-search__search-label {
+        display: inline;
       }
     }
 
-    .app-header-search__menu-link {
-      display: inline-block;
-      padding: 0.75rem 0;
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .app-header-search__menu-link:hover {
-      text-decoration: underline;
-    }
-
-    .app-header-search__menu-item--active .app-header-search__menu-link {
-      text-decoration: underline;
-      text-decoration-thickness: max(3px, 0.1875rem);
-      text-underline-offset: 0.1578em;
-    }
-
-    .app-header-search__search {
-      display: flex;
+    .app-header-search__search-form--desktop {
+      display: none;
       align-items: center;
+      padding: 0.75rem 0 0.75rem 1.25rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .app-header-search--inline .app-header-search__search-form--desktop {
+      display: none;
+    }
+
+    @media (min-width: 40.0625em) {
+      .app-header-search--inline .app-header-search__search-form--desktop {
+        display: flex;
+      }
+
+      .app-header-search--inline .app-header-search__search-toggle {
+        display: none;
+      }
     }
 
     .app-header-search__form {
       margin: 0;
-      min-width: min(100%, 18rem);
+      min-width: 14rem;
     }
 
     .app-header-search__controls {
@@ -114,6 +139,7 @@ export function headerSearchPatternStyles(): string {
       margin-bottom: 0;
       border-right: 0;
       flex: 1 1 auto;
+      min-width: 0;
     }
 
     .app-header-search__button {
@@ -122,28 +148,57 @@ export function headerSearchPatternStyles(): string {
       white-space: nowrap;
     }
 
-    .app-header-search__toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 0;
-      border: 0;
-      background: transparent;
-      color: #ffffff;
-      font: inherit;
-      font-weight: 700;
-      cursor: pointer;
+    .app-header-search__menu-panel,
+    .app-header-search__panel {
+      background: #ffffff;
+      color: #0b0c0c;
+      border-top: 1px solid #ffffff;
     }
 
-    .app-header-search__toggle:hover {
+    .app-header-search__menu-panel {
+      padding: 1rem 0;
+    }
+
+    .app-header-search__menu-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .app-header-search__menu-item + .app-header-search__menu-item {
+      margin-top: 0.75rem;
+    }
+
+    @media (min-width: 40.0625em) {
+      .app-header-search__menu-panel .app-header-search__menu-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem 1.5rem;
+      }
+
+      .app-header-search__menu-item + .app-header-search__menu-item {
+        margin-top: 0;
+      }
+    }
+
+    .app-header-search__menu-link {
+      color: #1d70b8;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .app-header-search__menu-link:hover {
       text-decoration: underline;
+    }
+
+    .app-header-search__menu-link--active {
+      text-decoration: underline;
+      text-decoration-thickness: max(3px, 0.1875rem);
+      text-underline-offset: 0.1578em;
     }
 
     .app-header-search__panel {
       padding: 1.5rem 0;
-      background: #ffffff;
-      color: #0b0c0c;
-      border-top: 1px solid #ffffff;
     }
 
     .app-header-search__panel .govuk-label {
@@ -167,6 +222,7 @@ export function renderServiceSearchForm(options: {
   serviceName: string;
   action?: string;
   showLabel?: boolean;
+  compact?: boolean;
 }): string {
   const action = options.action ?? "#";
   const label = options.showLabel
@@ -174,7 +230,7 @@ export function renderServiceSearchForm(options: {
     : `<label class="govuk-label govuk-visually-hidden" for="${options.id}">Search ${options.serviceName}</label>`;
 
   return `<form class="app-header-search__form" role="search" aria-label="Search ${options.serviceName}" action="${action}" method="get">
-    ${label}
+    ${options.compact ? "" : label}
     <div class="app-header-search__controls">
       <input class="govuk-input app-header-search__input" id="${options.id}" name="q" type="search" placeholder="Search ${options.serviceName}" autocomplete="off">
       <button class="govuk-button app-header-search__button" type="submit" data-module="govuk-button">Search</button>
@@ -182,15 +238,19 @@ export function renderServiceSearchForm(options: {
   </form>`;
 }
 
-function renderExpandableSearchToggle(serviceName: string): string {
-  return `<button type="button" class="app-header-search__toggle" aria-controls="header-search-panel" aria-expanded="false" data-text-for-show="Show search" data-text-for-hide="Hide search">
-    <span class="govuk-visually-hidden">Search ${serviceName}</span>
-    ${SEARCH_ICON}
-    <span aria-hidden="true">Search</span>
-  </button>`;
+function renderMenuPanel(activeItem?: string): string {
+  return `<div class="app-header-search__menu-panel" id="header-menu-panel" hidden>
+    <div class="govuk-width-container">
+      <nav aria-label="Main navigation">
+        <ul class="app-header-search__menu-list">
+          ${renderNavigationLinks(activeItem)}
+        </ul>
+      </nav>
+    </div>
+  </div>`;
 }
 
-function renderExpandableSearchPanel(serviceName: string): string {
+function renderSearchPanel(serviceName: string): string {
   return `<div class="app-header-search__panel" id="header-search-panel" hidden>
     <div class="govuk-width-container">
       ${renderServiceSearchForm({
@@ -215,36 +275,48 @@ export function renderHeaderSearchMasthead(options: {
   variant: "inline" | "expandable";
   showServiceName?: boolean;
 }): string {
-  const searchMarkup =
+  const modifierClass =
+    options.variant === "inline" ? " app-header-search--inline" : "";
+  const desktopInlineSearch =
     options.variant === "inline"
-      ? renderServiceSearchForm({
-          id: "service-search-inline",
-          serviceName: SERVICE_NAME,
-        })
-      : renderExpandableSearchToggle(SERVICE_NAME);
-
-  const expandablePanel =
-    options.variant === "expandable"
-      ? renderExpandableSearchPanel(SERVICE_NAME)
+      ? `<li class="app-header-search__nav-item app-header-search__search-form--desktop">
+      ${renderServiceSearchForm({
+        id: "service-search-inline",
+        serviceName: SERVICE_NAME,
+        compact: true,
+      })}
+    </li>`
       : "";
 
   const serviceNameBand = options.showServiceName
     ? renderServiceNameBand(SERVICE_NAME)
     : "";
 
-  return `<div class="govuk-header app-header-search">
+  return `<div class="govuk-header app-header-search${modifierClass}">
   <div class="govuk-header__container govuk-width-container">
     <div class="app-header-search__masthead">
       ${renderHeaderLogo()}
-      <div class="app-header-search__toolbar">
-        ${renderNavigationMenu(options.activeItem)}
-        <div class="app-header-search__search">
-          ${searchMarkup}
-        </div>
-      </div>
+      <nav class="app-header-search__nav" aria-label="Header tools">
+        <ul class="app-header-search__nav-list">
+          <li class="app-header-search__nav-item">
+            <button type="button" class="app-header-search__nav-button app-header-search__menu-toggle" aria-controls="header-menu-panel" aria-expanded="false" data-text-for-show="Show menu" data-text-for-hide="Hide menu">
+              Menu
+            </button>
+          </li>
+          ${desktopInlineSearch}
+          <li class="app-header-search__nav-item">
+            <button type="button" class="app-header-search__nav-button app-header-search__search-toggle" aria-controls="header-search-panel" aria-expanded="false" data-text-for-show="Show search" data-text-for-hide="Hide search">
+              <span class="govuk-visually-hidden">Search ${SERVICE_NAME}</span>
+              ${SEARCH_ICON}
+              <span class="app-header-search__search-label" aria-hidden="true">Search</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
   </div>
-  ${expandablePanel}
+  ${renderMenuPanel(options.activeItem)}
+  ${renderSearchPanel(SERVICE_NAME)}
   ${serviceNameBand}
 </div>`;
 }
