@@ -16,15 +16,20 @@ const preview: Preview = {
     a11y: { test: "todo" },
     options: {
       storySort: {
-        order: ["GOV.UK Design System", ["Overview", "*"]],
+        order: ["GOV.UK Design System", ["Overview", "Main Navigation", "*"]],
       },
     },
   },
   decorators: [
-    (story) => {
+    (story, context) => {
+      const fullBleed = context.parameters.govuk?.fullBleed === true;
       const frame = document.createElement("div");
-      frame.className =
-        "govuk-width-container govuk-!-padding-top-6 govuk-!-padding-bottom-6";
+
+      if (!fullBleed) {
+        frame.className =
+          "govuk-width-container govuk-!-padding-top-6 govuk-!-padding-bottom-6";
+      }
+
       frame.innerHTML = story();
 
       queueMicrotask(() => {

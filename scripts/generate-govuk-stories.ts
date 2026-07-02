@@ -103,6 +103,7 @@ export const ComponentIndex: Story = {
   render: () => \`<h1 class="govuk-heading-xl">GOV.UK Frontend components</h1>
     <p class="govuk-body-l">${componentNames.length} components from <code>govuk-frontend</code>, each with official fixture variants.</p>
     <ul class="govuk-list govuk-list--bullet">
+        <li><span class="govuk-body">Main Navigation</span> <span class="govuk-body-s">(pattern)</span></li>
 ${overviewList}
     </ul>\`,
 };
